@@ -1,0 +1,413 @@
+{
+ "images": 1000,
+ "captions": 5000,
+ "models": {
+  "OpenAI CLIP ViT-B/32": {
+   "repo": "openai/clip-vit-base-patch32",
+   "images_per_s": 99.9,
+   "captions_per_s": 1938.2,
+   "dim": 512,
+   "device": "cuda",
+   "gpu_mem_mb": 619,
+   "text→image": {
+    "R@1": 58.8,
+    "R@5": 83.4,
+    "R@10": 90.1
+   },
+   "image→text": {
+    "R@1": 79.3,
+    "R@5": 95.0,
+    "R@10": 98.1
+   },
+   "text→image median rank": 1,
+   "with 'a photo of' prompt": {
+    "text→image": {
+     "R@1": 59.6,
+     "R@5": 83.7,
+     "R@10": 90.2
+    }
+   }
+  },
+  "LAION CLIP ViT-B/32": {
+   "repo": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+   "images_per_s": 138.8,
+   "captions_per_s": 2454.5,
+   "dim": 512,
+   "device": "cuda",
+   "gpu_mem_mb": 539,
+   "text→image": {
+    "R@1": 66.5,
+    "R@5": 88.2,
+    "R@10": 93.0
+   },
+   "image→text": {
+    "R@1": 84.1,
+    "R@5": 96.1,
+    "R@10": 98.2
+   },
+   "text→image median rank": 1,
+   "with 'a photo of' prompt": {
+    "text→image": {
+     "R@1": 66.1,
+     "R@5": 88.3,
+     "R@10": 93.2
+    }
+   }
+  },
+  "SigLIP B/16": {
+   "repo": "google/siglip-base-patch16-224",
+   "images_per_s": 106.3,
+   "captions_per_s": 1025.9,
+   "dim": 768,
+   "device": "cuda",
+   "gpu_mem_mb": 699,
+   "text→image": {
+    "R@1": 74.6,
+    "R@5": 92.3,
+    "R@10": 95.6
+   },
+   "image→text": {
+    "R@1": 89.1,
+    "R@5": 98.0,
+    "R@10": 99.3
+   },
+   "text→image median rank": 1,
+   "with 'a photo of' prompt": {
+    "text→image": {
+     "R@1": 73.8,
+     "R@5": 91.8,
+     "R@10": 95.6
+    }
+   }
+  }
+ },
+ "best": "SigLIP B/16",
+ "compression": {
+  "float32": {
+   "bytes_per_image": 3072,
+   "R@1": 74.6
+  },
+  "float16": {
+   "bytes_per_image": 1536,
+   "R@1": 74.6
+  },
+  "int8": {
+   "bytes_per_image": 768,
+   "R@1": 74.7
+  },
+  "1 bit (sign), binary query too": {
+   "bytes_per_image": 96,
+   "R@1": 53.0
+  },
+  "1 bit (sign), float query": {
+   "bytes_per_image": 96,
+   "R@1": 60.9
+  },
+  "PCA 256 dims (float32)": {
+   "bytes_per_image": 1024,
+   "R@1": 72.3
+  },
+  "PCA 128 dims (float32)": {
+   "bytes_per_image": 512,
+   "R@1": 68.1
+  },
+  "PCA 64 dims (float32)": {
+   "bytes_per_image": 256,
+   "R@1": 57.2
+  },
+  "PCA 32 dims (float32)": {
+   "bytes_per_image": 128,
+   "R@1": 35.6
+  }
+ },
+ "probes": {
+  "OpenAI CLIP ViT-B/32": {
+   "shuffled words": {
+    "pairs": 4997,
+    "prefers_real_caption_%": 92.7,
+    "blind_control_%": 26.8,
+    "examples": [
+     [
+      "The man with pierced ears is wearing glasses and an orange hat.",
+      "an with glasses ears is hat The pierced wearing orange and man",
+      true
+     ],
+     [
+      "A man with glasses is wearing a beer can crocheted hat.",
+      "is crocheted a with wearing man glasses beer hat can A",
+      true
+     ],
+     [
+      "A man with gauges and glasses is wearing a Blitz hat.",
+      "with wearing gauges is hat glasses and man A a Blitz",
+      true
+     ],
+     [
+      "A man in an orange hat starring at something.",
+      "at starring orange something in an hat A man",
+      true
+     ]
+    ]
+   },
+   "swapped two nouns": {
+    "pairs": 1806,
+    "prefers_real_caption_%": 82.7,
+    "blind_control_%": 32.6,
+    "examples": [
+     [
+      "The man with pierced ears is wearing glasses and an orange hat.",
+      "The hat with pierced ears is wearing glasses and an orange man",
+      true
+     ],
+     [
+      "A man with glasses is wearing a beer can crocheted hat.",
+      "A hat with glasses is wearing a beer can crocheted man",
+      true
+     ],
+     [
+      "A man with gauges and glasses is wearing a Blitz hat.",
+      "A hat with gauges and glasses is wearing a Blitz man",
+      true
+     ],
+     [
+      "A man in an orange hat starring at something.",
+      "A hat in an orange man starring at something",
+      true
+     ]
+    ]
+   },
+   "swapped two colours": {
+    "pairs": 420,
+    "prefers_real_caption_%": 71.9,
+    "blind_control_%": 40.2,
+    "examples": [
+     [
+      "A Boston Terrier is running on lush green grass in front of a white fence.",
+      "A Boston Terrier is running on lush white grass in front of a green fence",
+      true
+     ],
+     [
+      "Five snowmobile riders all wearing helmets and goggles line up in a snowy clearing in a forest in front of their snowmobiles; they are all wearing black snow pants and from left to right they are wearing a black coat, white coat, red coat, blue coat, and black coat.",
+      "Five snowmobile riders all wearing helmets and goggles line up in a snowy clearing in a forest in front of their snowmobiles; they are all wearing white snow pants and from left to right they are wearing a black coat black coat red coat blue coat and black coat",
+      false
+     ],
+     [
+      "A bride in a light pink dress poses for a picture with male relatives and is being photographed by a man in a cream shirt with white pants.",
+      "A bride in a light white dress poses for a picture with male relatives and is being photographed by a man in a cream shirt with pink pants",
+      false
+     ],
+     [
+      "A baseball player in red leaps into the air to avoid a player in blue, who is shortly behind him as he catches the ball, while other blue team members look on in the background.",
+      "A baseball player in blue leaps into the air to avoid a player in red who is shortly behind him as he catches the ball while other blue team members look on in the background",
+      true
+     ]
+    ]
+   }
+  },
+  "LAION CLIP ViT-B/32": {
+   "shuffled words": {
+    "pairs": 4997,
+    "prefers_real_caption_%": 76.4,
+    "blind_control_%": 5.2,
+    "examples": [
+     [
+      "The man with pierced ears is wearing glasses and an orange hat.",
+      "an with glasses ears is hat The pierced wearing orange and man",
+      true
+     ],
+     [
+      "A man with glasses is wearing a beer can crocheted hat.",
+      "is crocheted a with wearing man glasses beer hat can A",
+      true
+     ],
+     [
+      "A man with gauges and glasses is wearing a Blitz hat.",
+      "with wearing gauges is hat glasses and man A a Blitz",
+      true
+     ],
+     [
+      "A man in an orange hat starring at something.",
+      "at starring orange something in an hat A man",
+      true
+     ]
+    ]
+   },
+   "swapped two nouns": {
+    "pairs": 1806,
+    "prefers_real_caption_%": 58.0,
+    "blind_control_%": 13.6,
+    "examples": [
+     [
+      "The man with pierced ears is wearing glasses and an orange hat.",
+      "The hat with pierced ears is wearing glasses and an orange man",
+      false
+     ],
+     [
+      "A man with glasses is wearing a beer can crocheted hat.",
+      "A hat with glasses is wearing a beer can crocheted man",
+      true
+     ],
+     [
+      "A man with gauges and glasses is wearing a Blitz hat.",
+      "A hat with gauges and glasses is wearing a Blitz man",
+      false
+     ],
+     [
+      "A man in an orange hat starring at something.",
+      "A hat in an orange man starring at something",
+      true
+     ]
+    ]
+   },
+   "swapped two colours": {
+    "pairs": 420,
+    "prefers_real_caption_%": 67.6,
+    "blind_control_%": 36.0,
+    "examples": [
+     [
+      "A Boston Terrier is running on lush green grass in front of a white fence.",
+      "A Boston Terrier is running on lush white grass in front of a green fence",
+      true
+     ],
+     [
+      "Five snowmobile riders all wearing helmets and goggles line up in a snowy clearing in a forest in front of their snowmobiles; they are all wearing black snow pants and from left to right they are wearing a black coat, white coat, red coat, blue coat, and black coat.",
+      "Five snowmobile riders all wearing helmets and goggles line up in a snowy clearing in a forest in front of their snowmobiles; they are all wearing white snow pants and from left to right they are wearing a black coat black coat red coat blue coat and black coat",
+      true
+     ],
+     [
+      "A bride in a light pink dress poses for a picture with male relatives and is being photographed by a man in a cream shirt with white pants.",
+      "A bride in a light white dress poses for a picture with male relatives and is being photographed by a man in a cream shirt with pink pants",
+      true
+     ],
+     [
+      "A baseball player in red leaps into the air to avoid a player in blue, who is shortly behind him as he catches the ball, while other blue team members look on in the background.",
+      "A baseball player in blue leaps into the air to avoid a player in red who is shortly behind him as he catches the ball while other blue team members look on in the background",
+      true
+     ]
+    ]
+   }
+  },
+  "SigLIP B/16": {
+   "shuffled words": {
+    "pairs": 4997,
+    "prefers_real_caption_%": 79.8,
+    "blind_control_%": 10.0,
+    "examples": [
+     [
+      "The man with pierced ears is wearing glasses and an orange hat.",
+      "an with glasses ears is hat The pierced wearing orange and man",
+      false
+     ],
+     [
+      "A man with glasses is wearing a beer can crocheted hat.",
+      "is crocheted a with wearing man glasses beer hat can A",
+      true
+     ],
+     [
+      "A man with gauges and glasses is wearing a Blitz hat.",
+      "with wearing gauges is hat glasses and man A a Blitz",
+      true
+     ],
+     [
+      "A man in an orange hat starring at something.",
+      "at starring orange something in an hat A man",
+      true
+     ]
+    ]
+   },
+   "swapped two nouns": {
+    "pairs": 1806,
+    "prefers_real_caption_%": 57.6,
+    "blind_control_%": 25.8,
+    "examples": [
+     [
+      "The man with pierced ears is wearing glasses and an orange hat.",
+      "The hat with pierced ears is wearing glasses and an orange man",
+      false
+     ],
+     [
+      "A man with glasses is wearing a beer can crocheted hat.",
+      "A hat with glasses is wearing a beer can crocheted man",
+      true
+     ],
+     [
+      "A man with gauges and glasses is wearing a Blitz hat.",
+      "A hat with gauges and glasses is wearing a Blitz man",
+      false
+     ],
+     [
+      "A man in an orange hat starring at something.",
+      "A hat in an orange man starring at something",
+      false
+     ]
+    ]
+   },
+   "swapped two colours": {
+    "pairs": 420,
+    "prefers_real_caption_%": 70.5,
+    "blind_control_%": 45.0,
+    "examples": [
+     [
+      "A Boston Terrier is running on lush green grass in front of a white fence.",
+      "A Boston Terrier is running on lush white grass in front of a green fence",
+      false
+     ],
+     [
+      "Five snowmobile riders all wearing helmets and goggles line up in a snowy clearing in a forest in front of their snowmobiles; they are all wearing black snow pants and from left to right they are wearing a black coat, white coat, red coat, blue coat, and black coat.",
+      "Five snowmobile riders all wearing helmets and goggles line up in a snowy clearing in a forest in front of their snowmobiles; they are all wearing white snow pants and from left to right they are wearing a black coat black coat red coat blue coat and black coat",
+      false
+     ],
+     [
+      "A bride in a light pink dress poses for a picture with male relatives and is being photographed by a man in a cream shirt with white pants.",
+      "A bride in a light white dress poses for a picture with male relatives and is being photographed by a man in a cream shirt with pink pants",
+      false
+     ],
+     [
+      "A baseball player in red leaps into the air to avoid a player in blue, who is shortly behind him as he catches the ball, while other blue team members look on in the background.",
+      "A baseball player in blue leaps into the air to avoid a player in red who is shortly behind him as he catches the ball while other blue team members look on in the background",
+      true
+     ]
+    ]
+   }
+  }
+ },
+ "failures": [
+  {
+   "caption": "A man is drinking out of a yellow cup.",
+   "true_image": "2768933636.jpg",
+   "rank": 585,
+   "top1_image": "3867804763.jpg"
+  },
+  {
+   "caption": "A young girl plays as a woman talks on phone.",
+   "true_image": "3405279045.jpg",
+   "rank": 376,
+   "top1_image": "4752799475.jpg"
+  },
+  {
+   "caption": "The guy holding the red and white striped package is drinking from a plastic cup.",
+   "true_image": "2768933636.jpg",
+   "rank": 255,
+   "top1_image": "3867804763.jpg"
+  },
+  {
+   "caption": "A man dressed in black shorts, a black t-shirt, and a backwards black baseball cap is talking to a man wearing a striped shirt and shorts while standing behind a truck.",
+   "true_image": "313385842.jpg",
+   "rank": 248,
+   "top1_image": "1417882092.jpg"
+  },
+  {
+   "caption": "A group of people are sitting in chairs.",
+   "true_image": "4756010841.jpg",
+   "rank": 209,
+   "top1_image": "4587901777.jpg"
+  },
+  {
+   "caption": "Three men are walking up hill.",
+   "true_image": "2547291721.jpg",
+   "rank": 207,
+   "top1_image": "4798837062.jpg"
+  }
+ ],
+ "minutes": 1.7
+}
