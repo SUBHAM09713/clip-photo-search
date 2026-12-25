@@ -1,0 +1,11 @@
+torch>=2.2
+transformers>=4.45
+huggingface_hub
+sentencepiece
+protobuf
+pillow
+numpy
+pandas
+matplotlib
+gradio>=4
+pytest
