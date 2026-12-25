@@ -66,13 +66,18 @@ def shuffle_words(text: str, rng: np.random.Generator) -> str:
     return text
 
 
-def swap_two_words(text: str, a: str, b: str) -> str | None:
-    """Swap the first occurrences of words a and b ('a man on a horse' -> 'a horse on a man')."""
+def swap_two_words(text: str, a: str, b: str, min_gap: int = 3) -> str | None:
+    """Swap the first occurrences of words a and b ('a man on a horse' -> 'a horse on a man').
+
+    Words closer than min_gap are skipped: 'a black and white dog' -> 'a white and black dog'
+    means the same thing, so it can't test whether the model reads the sentence."""
     w = text.rstrip(" .").split()
     low = [x.lower() for x in w]
     if a not in low or b not in low:
         return None
     i, j = low.index(a), low.index(b)
+    if abs(i - j) < min_gap:
+        return None
     w[i], w[j] = w[j], w[i]
     return " ".join(w)
 

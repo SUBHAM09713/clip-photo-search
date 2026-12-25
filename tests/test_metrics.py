@@ -52,3 +52,6 @@ def test_word_probes():
     assert sorted(sh.lower().split()) == sorted(s.rstrip(".").lower().split()) and sh != s.rstrip(".")
     assert M.swap_two_words(s, "man", "horse") == "A horse rides a man on the beach"
     assert M.swap_two_words(s, "man", "dog") is None
+    # adjacent attributes describe the same thing in either order: not a meaning change, so skipped
+    assert M.swap_two_words("A black and white dog runs", "black", "white") is None
+    assert M.swap_two_words("A man in red and a woman in blue", "red", "blue") == "A man in blue and a woman in red"

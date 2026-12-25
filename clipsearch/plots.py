@@ -70,7 +70,7 @@ def probes(out, path):
 def failures(out, paths, path):
     from PIL import Image
     by_name = {p.name: p for p in paths}
-    rows = out["failures"][:4]
+    rows = out["failures"][:3]
     fig, axes = plt.subplots(len(rows), 2, figsize=(7, 3.0 * len(rows)))
     axes = np.atleast_2d(axes)
     for r, f in enumerate(rows):
@@ -81,7 +81,7 @@ def failures(out, paths, path):
             ax.set_title(title, fontsize=8)
         axes[r, 0].set_ylabel("\n".join(textwrap.wrap(f'"{f["caption"]}"', 28)), fontsize=8, rotation=0,
                               ha="right", va="center", labelpad=10)
-    fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)
+    fig.tight_layout(); fig.savefig(path, dpi=80); plt.close(fig)
 
 
 def make_all(out, paths, outdir: Path):

@@ -57,10 +57,12 @@ def probes(e_texts, I, texts, owner, rng):
         keep, fakes = [], []
         for i, s in enumerate(texts):
             found = [w for w in dict.fromkeys(x.lower().strip(",.") for x in s.split()) if w in vocab]
-            if len(found) >= 2:
-                f = M.swap_two_words(s.replace(",", ""), found[0], found[1])
+            # try pairs in order until one is far enough apart to change the meaning when swapped
+            for a, b in ((x, y) for k, x in enumerate(found) for y in found[k + 1:]):
+                f = M.swap_two_words(s.replace(",", ""), a, b)
                 if f and f.lower() != s.replace(",", "").rstrip(" .").lower():
                     keep.append(i); fakes.append(f)
+                    break
         out[label] = (keep, fakes)
     res = {}
     for label, (keep, fakes) in out.items():
@@ -113,7 +115,6 @@ def main():
     print("compression", comp, flush=True)
 
     # word-order probes, for every model
-    rng = np.random.default_rng(0)
     out["probes"] = {}
     for name, repo in models.items():
         e = Embedder(repo)
