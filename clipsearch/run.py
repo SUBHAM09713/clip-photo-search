@@ -67,8 +67,13 @@ def probes(e_texts, I, texts, owner, rng):
     res = {}
     for label, (keep, fakes) in out.items():
         F = e_texts(fakes)
-        ok = M.prefers_true(I[owner[keep]], e_texts([texts[i] for i in keep]), F)
+        R = e_texts([texts[i] for i in keep])
+        ok = M.prefers_true(I[owner[keep]], R, F)
+        # control: the same choice against the average photo, i.e. without looking at the right image.
+        # If this is just as high, the model wins by finding the altered sentence odd, not by checking the photo.
+        blind = M.prefers_true(np.repeat(I.mean(0, keepdims=True), len(keep), 0), R, F)
         res[label] = {"pairs": len(keep), "prefers_real_caption_%": round(float(ok.mean() * 100), 1),
+                      "blind_control_%": round(float(blind.mean() * 100), 1),
                       "examples": [(texts[keep[j]], fakes[j], bool(ok[j])) for j in range(min(4, len(keep)))]}
     return res
 
