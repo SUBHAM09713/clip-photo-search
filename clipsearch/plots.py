@@ -52,7 +52,7 @@ def compression(out, path):
 def probes(out, path):
     models = list(out["probes"])
     tests = list(next(iter(out["probes"].values())))
-    fig, ax = plt.subplots(figsize=(8, 3.2))
+    fig, ax = plt.subplots(figsize=(8, 3.8))
     h = 0.8 / len(models)
     for j, m in enumerate(models):
         v = [out["probes"][m][t]["prefers_real_caption_%"] for t in tests]
@@ -60,10 +60,15 @@ def probes(out, path):
         ax.barh(y, v, h, color=C[j % 3], label=m)
         for yy, vv in zip(y, v):
             ax.text(vv + 0.5, yy, f"{vv:.0f}", va="center", fontsize=8)
-    ax.axvline(50, color="0.4", lw=1, ls="--"); ax.text(50.5, len(tests) - 0.45, "coin flip", fontsize=7, color="0.4")
+        b = [out["probes"][m][t].get("blind_control_%") for t in tests]
+        for yy, bb in zip(y, b):
+            if bb is not None:
+                ax.plot([bb, bb], [yy - h / 2, yy + h / 2], color="black", lw=2,
+                        label="same test against the average photo (blind)" if (j == 0 and yy == y[0]) else None)
+    ax.axvline(50, color="0.4", lw=1, ls="--"); ax.text(50.5, -0.55, "coin flip", fontsize=7, color="0.4")
     ax.set_yticks(range(len(tests))); ax.set_yticklabels(tests); ax.invert_yaxis()
     ax.set_xlim(0, 105); ax.set_xlabel("image closer to the real caption than to the altered one (%)")
-    ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3); _style(ax)
+    ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2); _style(ax)
     fig.tight_layout(); fig.savefig(path, dpi=150); plt.close(fig)
 
 
